@@ -1,98 +1,137 @@
-# 0 A.D. para Android ARM64 — Releases
+**English** | [Português (Brasil)](README.pt-BR.md)
 
-Este repositório distribui **builds não-oficiais do 0 A.D. 0.28.0 para Android ARM64**, além de mods auxiliares e documentação para a versão móvel.
+# 0 A.D. for Android ARM64 — Releases
 
-> **Aviso:** este é um **port não-oficial**. O 0 A.D. é desenvolvido pela Wildfire Games e pela comunidade. Este projeto **não altera o código-fonte original** — apenas aplica patches de compatibilidade para que o engine compile e execute em Android ARM64.
+This repository distributes **unofficial builds of 0 A.D. 0.28.0 for Android ARM64**, plus documentation for the mobile version.
+
+> **Notice:** this is an **unofficial port**. 0 A.D. is developed by Wildfire Games and the community. This project **does not change the game's original source code or data**; it only adapts the game to run on Android ARM64. The touch features (on-screen keyboard buttons, gestures) are built into the app and are not mods, so they work in online matches with PC players.
 
 ---
 
 ## 📥 Download
 
-Os APKs estão disponíveis na aba [**Releases**](../../releases) deste repositório.
+APKs are available in the [**Releases**](../../releases) tab of this repository.
 
-| Versão | Data | Tamanho | Novidades |
+| Version | Date | Size | What's new |
 |---|---|---|---|
-| 0.28.0-android-3 | 2026-11-14 | ~32 MB | Conexão ao lobby multiplayer online |
-| 0.28.0-android-2 | 2026-11-05 | ~32 MB | Suporte a drivers Vulkan customizados |
-| 0.28.0-android-1 | 2026-10-15 | ~32 MB | Primeira release pública |
+| 0.28.0-android-4 | 2026-12-19 | ~33 MB | In-app data download, configurable keyboard buttons, two-finger rotation, `.dae` models |
+| 0.28.0-android-3 | 2026-11-14 | ~32 MB | Connection to the online multiplayer lobby |
+| 0.28.0-android-2 | 2026-11-05 | ~32 MB | Custom Vulkan driver support |
+| 0.28.0-android-1 | 2026-10-15 | ~32 MB | First public release |
 
-**Requisitos:**
-- Android 5.0+ (API 21+) com ARM64 (arm64-v8a)
-- 6 GB de RAM recomendado
-- ~4 GB de espaco livre para os dados do jogo
-- GPU com OpenGL ES 2.0+
-- Testado em: POCO F3 (Adreno 650)
+**Requirements:**
+- Android 5.0+ (API 21+) with ARM64 (arm64-v8a)
+- 6 GB of RAM recommended
+- ~4 GB of free space for the game data
+- GPU with OpenGL ES 2.0+
+- Tested on: POCO F3 (Adreno 650)
 
 ---
 
-## 🎥 Vídeos de teste
+## 🎥 Test videos
 
-Testes de jogabilidade e demonstrações do port em execução no dispositivo real podem ser vistos no perfil do autor:
+Gameplay tests and demos of the port running on a real device:
 
 - [**reddit.com/user/Revers1987**](https://www.reddit.com/user/Revers1987/)
 
 ---
 
-## 🚀 Instalação rápida
+## 🚀 Quick install
 
-### 1. Instalar o APK
+### 1. Install the APK
 
     adb install -r 0ad-release.apk
 
-Ou copie o `.apk` para o device e abra.
+Or copy the `.apk` to the device and open it.
 
-### 2. Conceder permissão de armazenamento
+### 2. Grant storage permission
 
-No **Android 11+**, o app **precisa** de permissão total de armazenamento:
+On **Android 11+**, the app **needs** full storage access. On first launch the app takes you to the Android permission screen, or you can do it manually:
 
-**Configurações → Apps → 0 A.D. → Permissões → Arquivos e mídia → Permitir gerenciamento de todos os arquivos**
+**Settings → Apps → 0 A.D. → Permissions → Files and media → Allow management of all files**
 
-Ou via ADB:
+Or via ADB:
 
     adb shell appops set com.sabino.play0ad MANAGE_EXTERNAL_STORAGE allow
 
-> ⚠️ **Sem essa permissão, o app crasha ao iniciar.**
+> ⚠️ **Without this permission the app cannot access the game data.**
 
-### 3. Preparar os dados do jogo
+### 3. Game data
 
-Os dados do 0 A.D. **não estão incluídos no APK** — precisam ser copiados separadamente.
+The 0 A.D. game data is **not included in the APK**. When you open the app without data, a screen offers two options:
 
-- https://releases.wildfiregames.com/0ad-0.28.0-unix-data.tar.xz
+- **Download official data** — about **1.3 GB**, downloaded from the official 0 A.D. website, with speed and time remaining. The official files are not modified. **Keep the app open on this screen during the download:** if you leave the app or switch screens, the download is cancelled and starts over.
+- **Use an existing game folder** — pick the folder that contains `mods/public/public.zip` (for example, an installation you already had). It is used **in place, without copying anything**.
 
-Você precisa de:
-- `public.zip` (~3.2 GB)
-- `mod.zip` (~89 MB)
+The app also handles the `config/default.cfg` file. If you prefer, you can copy the data by hand; see [`docs/INSTALL.md`](docs/INSTALL.md).
 
-Copiar para o device:
+### 4. Start the game
 
-    adb shell mkdir -p /sdcard/0ad/data/mods/public
-    adb shell mkdir -p /sdcard/0ad/data/mods/mod
-    adb push public.zip /sdcard/0ad/data/mods/public/
-    adb push mod.zip    /sdcard/0ad/data/mods/mod/
-
-### 4. Abrir o jogo
-
-Toque no ícone **0 A.D.** na tela inicial.
+Tap the **0 A.D.** icon on the home screen.
 
 ---
 
-## 🎮 Controles de toque
+## 🎮 Touch controls
 
-| Gesto | Ação |
+| Gesture | Action |
 |---|---|
-| 1 dedo — toque | Selecionar unidades |
-| 1 dedo — pressionar e segurar | Clique direito |
-| 1 dedo — arrastar | Seleção por retângulo |
-| 2 dedos — arrastar | Mover câmera |
-| 2 dedos — pinçar | Zoom |
+| 1 finger — tap | Select units |
+| 1 finger — press and hold | Right click (move, attack). The order is given on release; dragging before releasing sets the formation facing |
+| 1 finger — drag | Selection rectangle |
+| 1 finger — vertical drag, in menus | Scroll lists (maps, lobby, options) |
+| 2 fingers — drag | Move the camera |
+| 2 fingers — pinch | Zoom |
+| 2 fingers — twist | Rotate the camera |
+| Android Back button | Esc (opens the game menu, cancels building placement) |
+
+### On-screen keyboard buttons
+
+During a match, a three-line icon on the left edge opens the button editor. You choose a keyboard key, give it a **name** (for example "Move up" instead of "W"), set the **shape** (square, rectangle or circle) and the **mode**:
+
+- **Hold** — the key stays pressed while your finger is on the button.
+- **Toggle** — one tap turns it on, another turns it off.
+
+Buttons can be moved and resized, and they only appear during a match, never in menus. A **Shift** button (hold or toggle mode) lets you, for example, train units in batches or add to the selection. More details in [`docs/CONTROLS.md`](docs/CONTROLS.md).
 
 ---
 
-## 🖥️ Drivers Vulkan customizados (Turnip/PurpleVK)
+## 🧩 Mods, scenario editor and maps
 
-A partir da versão **0.28.0-android-2**, o port suporta o carregamento de drivers Vulkan customizados via [`libadrenotools`](https://github.com/bylaws/libadrenotools). Isso permite usar drivers como **Turnip** ou **PurpleVK** em GPUs Adreno, o que pode melhorar o desempenho ou a compatibilidade com o backend Vulkan do 0 A.D.
+- **Mods:** the `quickbar` mod was removed because the native keyboard buttons replace it. You can install or create other mods; see [`mods/README.md`](mods/README.md). In an online match, all players must have the same mods.
+- **`.dae` (Collada) 3D models:** supported since version 0.28.0-android-4.
+- **Scenario editor:** **not available** on Android. 0 A.D.'s editor (Atlas) is a computer program and has no Android version. The menu button still appears and shows a notice. Create maps on a PC and copy the files to the device (`/sdcard/0ad/appdata/data/mods/user/maps/scenarios/`).
 
-**Como usar:**
+---
 
-1. Crie a pasta `/sdcard/0ad/drivers/<nome-do-driver>/` e coloque o arquivo `.so` do driver dentro (ex.: `libvulkan_freedreno.so`).
-2. No `user.cfg` do jogo (em `/sdcard/0ad/appdata/config/user.cfg`), adicione:
+## 🖥️ Custom Vulkan drivers (Turnip/PurpleVK)
+
+Since version **0.28.0-android-2**, the port can load custom Vulkan drivers such as **Turnip** or **PurpleVK** on Adreno GPUs, which may improve performance or compatibility with 0 A.D.'s Vulkan backend.
+
+**How to use:**
+
+1. Create the folder `/sdcard/0ad/drivers/<driver-name>/` and put the driver's `.so` file inside (e.g. `libvulkan_freedreno.so`).
+2. In the game's `user.cfg` (at `/sdcard/0ad/appdata/config/user.cfg`), add:
+
+        rendererbackend = "vulkan"
+        rendererbackend.vulkan.library = "<driver-name>"
+
+3. Open the game. If the custom driver fails, the game automatically falls back to the system Vulkan driver.
+
+**Notes:**
+
+- Support is still being tested. Compatibility varies by GPU (Adreno 6xx/7xx/8xx) and by Turnip/PurpleVK build.
+- If you see rendering problems, try `TU_DEBUG=sysmem`.
+
+---
+
+## 📚 Documentation
+
+- [`docs/INSTALL.md`](docs/INSTALL.md) — full installation
+- [`docs/CONTROLS.md`](docs/CONTROLS.md) — touch controls and on-screen buttons
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — common problems
+- [`docs/REPORTING.md`](docs/REPORTING.md) — how to report a problem
+- [`CHANGELOG.md`](CHANGELOG.md) — version history
+
+## License
+
+0 A.D. is distributed under the **GPL v2 or later**. See [`LICENSE.txt`](LICENSE.txt). The data-screen artwork is © Wildfire Games, under CC BY-SA 3.0.

@@ -1,42 +1,42 @@
 ---
-name: Reportar bug
-about: Reporte um problema com o port Android
+name: Bug report
+about: Report a problem with the Android port / Reporte um problema com o port Android
 title: '[BUG] '
 labels: bug
 assignees: ''
 ---
 
+  Thanks for reporting! Fill in the sections below. Issues without the minimum information may be closed.
   Obrigado por reportar! Preencha as secoes abaixo.
-  Issues sem informacoes minimas podem ser fechadas.
 -->
 
-## Descricao do problema
+## Problem description / Descricao do problema
 
 
 
 
-## Passos para reproduzir
+## Steps to reproduce / Passos para reproduzir
 
 1. 
 2. 
 3. 
 
-## Comportamento esperado
+## Expected behavior / Comportamento esperado
 
 
 
 
-## Comportamento atual
+## Actual behavior / Comportamento atual
 
 
 
 
-## Ambiente
+## Environment / Ambiente
 
 
-- **Modelo do dispositivo:** 
-- **Versao do Android:** 
-- **Versao do APK:** 
+- **Device model / Modelo do dispositivo:** 
+- **Android version / Versao do Android:** 
+- **APK version / Versao do APK:** 
 - **GPU:** 
 
 ## Logs
@@ -46,7 +46,7 @@ assignees: ''
      adb logcat -d > logcat.txt
 -->
 
-## Screenshots ou videos
+## Screenshots or videos / Screenshots ou videos
 
 
 
@@ -54,9 +54,9 @@ assignees: ''
 ## Checklist
 
 
-- [ ] Eu li o TROUBLESHOOTING.md
-- [ ] Eu verifiquei se ja existe uma issue aberta sobre o mesmo problema
-- [ ] Eu estou na versao mais recente do APK
-- [ ] Eu revisei os logs antes de anexar (removi informacoes pessoais)
-- [ ] Eu entendo que este projeto nao suporta bugs do jogo original
+- [ ] I read TROUBLESHOOTING.md / Eu li o TROUBLESHOOTING.md
+- [ ] I checked for an existing issue / Eu verifiquei se ja existe uma issue aberta
+- [ ] I am on the latest APK / Eu estou na versao mais recente do APK
+- [ ] I reviewed the logs and removed personal info / Eu revisei os logs (removi informacoes pessoais)
+- [ ] I understand bugs in the original game are out of scope / Eu entendo que bugs do jogo original nao sao suportados
 

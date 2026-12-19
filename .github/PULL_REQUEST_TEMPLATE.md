@@ -1,29 +1,29 @@
-  Obrigado pela contribuicao!
-  Preencha as secoes abaixo. PRs sem informacoes podem ser fechados.
+  Thanks for contributing! Fill in the sections below. PRs without information may be closed.
+  Obrigado pela contribuicao! Preencha as secoes abaixo.
 -->
 
-## Descricao
+## Description / Descricao
 
 
 
 
-## Tipo de mudanca
+## Type of change / Tipo de mudanca
 
 
-- [ ] Novo mod auxiliar
-- [ ] Melhoria em mod existente
-- [ ] Correcao de bug em mod
-- [ ] Documentacao
-- [ ] Outro: 
+- [ ] New helper mod / Novo mod auxiliar
+- [ ] Improvement to an existing mod / Melhoria em mod existente
+- [ ] Mod bug fix / Correcao de bug em mod
+- [ ] Documentation (EN + PT-BR) / Documentacao
+- [ ] Other / Outro: 
 
-## Mod afetado
+## Affected mod / Mod afetado
 
 
-- Nome do mod: 
-- Versao anterior: 
-- Nova versao: 
+- Mod name / Nome do mod: 
+- Previous version / Versao anterior: 
+- New version / Nova versao: 
 
-## Como testar
+## How to test / Como testar
 
 
 1. 
@@ -33,25 +33,25 @@
 ## Checklist
 
 
-- [ ] Testei no meu dispositivo
-- [ ] Atualizei a documentacao (README, CHANGELOG, etc.)
-- [ ] Marquei como compativel com 0 A.D. 0.28.0
-- [ ] Nao alterei regras do jogo (unidades, tecnologias, precos)
-- [ ] Nao adicionei dependencias externas
-- [ ] O codigo segue o estilo dos arquivos existentes
-- [ ] Nao incluí arquivos grandes ou binarios desnecessarios
+- [ ] I tested on my device / Testei no meu dispositivo
+- [ ] I updated the docs in both languages / Atualizei a documentacao nos dois idiomas
+- [ ] Marked as compatible with 0 A.D. 0.28.0
+- [ ] I did not change game rules / Nao alterei regras do jogo
+- [ ] No external dependencies added / Sem dependencias externas
+- [ ] Code follows the existing style / Segue o estilo existente
+- [ ] No unnecessary large files or binaries / Sem arquivos grandes desnecessarios
 
-## Issues relacionadas
-
-
-
-
-## Screenshots ou videos
+## Related issues / Issues relacionadas
 
 
 
 
-## Notas adicionais
+## Screenshots or videos / Screenshots ou videos
+
+
+
+
+## Additional notes / Notas adicionais
 
 
 

@@ -1,158 +1,160 @@
-# Como reportar problemas
+**English** | [Português (Brasil)](REPORTING.pt-BR.md)
 
-Guia para reportar bugs e problemas de forma efetiva.
+# How to report problems
 
-## Antes de reportar
+Guide to reporting bugs and problems effectively.
 
-1. **Leia o TROUBLESHOOTING.md** — seu problema pode ja ter solucao
-2. **Verifique se ja existe uma issue** aberta sobre o mesmo problema
-3. **Atualize para a versao mais recente** do APK
+## Before reporting
+
+1. **Read TROUBLESHOOTING.md** — your problem may already have a solution
+2. **Check whether an issue already exists** for the same problem
+3. **Update to the latest APK version**
 
 ---
 
-## Escopo de suporte
+## Support scope
 
-Este projeto suporta apenas:
+This project only supports:
 
-- O port Android (instalacao, execucao, controles de toque)
-- Mods auxiliares publicados neste repositorio
+- The Android port (installation, running, touch controls)
+- On-screen keyboard buttons and touch gestures
 
-**Nao suportados:**
+**Not supported:**
 
-- Bugs do jogo original (gameplay, balanceamento, IA)
-- Mods de terceiros
-- Compatibilidade com hardware especifico nao testado
+- Bugs in the original game (gameplay, balance, AI)
+- Third-party mods
+- Specific hardware compatibility that has not been tested
 
-Para bugs do jogo original, use o forum oficial:
+For bugs in the original game, use the official forum:
 https://wildfiregames.com/forum/
 
 ---
 
-## O que incluir em uma issue
+## What to include in an issue
 
-### Informacoes obrigatorias
+### Required information
 
-| Campo | Exemplo |
+| Field | Example |
 |---|---|
-| Modelo do dispositivo | POCO F3 (M2012K11AG) |
-| Versao do Android | 13 |
-| Versao do APK | 0.28.0-android-1 |
-| Tipo de problema | Crash / Tela preta / Sem audio / etc. |
-| Descricao | O que acontece de errado |
-| Passos para reproduzir | 1. Abrir o app; 2. Iniciar partida; 3. ... |
+| Device model | POCO F3 (M2012K11AG) |
+| Android version | 13 |
+| APK version | 0.28.0-android-4 |
+| Type of problem | Crash / Black screen / No audio / etc. |
+| Description | What goes wrong |
+| Steps to reproduce | 1. Open the app; 2. Start a match; 3. ... |
 
 ### Logs
 
-Anexe pelo menos o . Para crashes, inclua tambem o logcat.
+Attach at least `mainlog.html`. For crashes, also include the logcat.
 
-Veja como gerar em: [Como gerar logs](#como-gerar-logs)
+See how to generate them in: [How to generate logs](#how-to-generate-logs)
 
 ---
 
-## Como gerar logs
+## How to generate logs
 
-### Logs do jogo
+### Game logs
 
-Os logs ficam em /sdcard/0ad/appdata/logs/ no device.
+The logs are in /sdcard/0ad/appdata/logs/ on the device.
 
-Para copiar todos de uma vez:
+To copy them all at once:
 
-    mkdir -p ~/meus-logs
-    adb pull /sdcard/0ad/appdata/logs/ ~/meus-logs/
+    mkdir -p ~/my-logs
+    adb pull /sdcard/0ad/appdata/logs/ ~/my-logs/
 
-Ou individualmente:
+Or individually:
 
     adb pull /sdcard/0ad/appdata/logs/mainlog.html
     adb pull /sdcard/0ad/appdata/logs/interestinglog.html
     adb pull /sdcard/0ad/appdata/logs/system_info.txt
 
-### Log do Android (logcat)
+### Android log (logcat)
 
-Para crashes, capture tambem o log do Android:
+For crashes, also capture the Android log:
 
     adb logcat -d > logcat-android.txt
 
-Se o app travou recentemente, o log pode nao estar mais disponivel. Neste caso:
+If the app crashed a while ago, the log may no longer be available. In that case:
 
     adb logcat -c
-    # Abra o app e reproduza o problema
+    # Open the app and reproduce the problem
     adb logcat -d > logcat-android.txt
 
-### Quais logs anexar
+### Which logs to attach
 
-| Tipo de problema | Anexar |
+| Type of problem | Attach |
 |---|---|
-| Crash imediato | mainlog.html, logcat-android.txt |
-| Tela preta | mainlog.html |
-| Sem audio | mainlog.html, system_info.txt |
-| Performance ruim | mainlog.html, system_info.txt |
-| Mod nao funciona | mainlog.html, arquivos do mod |
+| Immediate crash | mainlog.html, logcat-android.txt |
+| Black screen | mainlog.html |
+| No audio | mainlog.html, system_info.txt |
+| Poor performance | mainlog.html, system_info.txt |
+| Mod does not work | mainlog.html, the mod files |
 
 ---
 
-## Como abrir uma issue
+## How to open an issue
 
-1. Va em [Issues](../../issues) no repositorio
-2. Clique em **New Issue**
-3. Escolha o template **Bug report**
-4. Preencha as informacoes obrigatorias
-5. Anexe os logs (arraste os arquivos para o campo de texto)
-6. Envie
-
----
-
-## Aviso sobre privacidade
-
-Os logs podem conter:
-
-- Nome do seu device
-- Nome de usuario
-- Caminhos de arquivos locais
-- Configuracoes pessoais
-
-**Revise os logs antes de anexar publicamente.** Remova ou substitua
-informacoes que voce nao quer tornar publicas.
-
-Para remover nome de usuario e device do mainlog.html:
-
-    sed -i 's/SEU_NOME/USER/g; s/SEU_DEVICE/DEVICE/g' mainlog.html
+1. Go to [Issues](../../issues) in the repository
+2. Click **New Issue**
+3. Choose the **Bug report** template
+4. Fill in the required information
+5. Attach the logs (drag the files into the text field)
+6. Submit
 
 ---
 
-## Como anexar arquivos grandes
+## Privacy notice
 
-O GitHub tem limite de 25 MB por arquivo. Se o mainlog.html for muito grande:
+Logs may contain:
 
-1. Comprima:
+- Your device name
+- Your user name
+- Local file paths
+- Personal settings
+
+**Review the logs before attaching them publicly.** Remove or replace
+anything you do not want to make public.
+
+To remove the user and device name from mainlog.html:
+
+    sed -i 's/YOUR_NAME/USER/g; s/YOUR_DEVICE/DEVICE/g' mainlog.html
+
+---
+
+## Attaching large files
+
+GitHub has a 25 MB per-file limit. If mainlog.html is too big:
+
+1. Compress it:
 
        gzip mainlog.html
 
-2. Ou hospede em outro servico (Google Drive, Dropbox) e cole o link na issue
+2. Or host it elsewhere (Google Drive, Dropbox) and paste the link in the issue
 
-3. Ou cole as ultimas 100 linhas:
+3. Or paste the last 100 lines:
 
-       tail -100 mainlog.html > mainlog-reduzido.html
-
----
-
-## Tempo de resposta
-
-Este e um projeto mantido por voluntarios. Nao ha SLA de resposta.
-
-Issues com logs completos e descricao clara sao resolvidas mais rapido.
-
-Se voce quiser ajudar a resolver o problema, considere:
-
-- Investigar o codigo ou os logs
-- Propor uma solucao
-- Contribuir com um Pull Request
+       tail -100 mainlog.html > mainlog-short.html
 
 ---
 
-## Outros canais
+## Response time
 
-- **Forum oficial do 0 A.D.**: https://wildfiregames.com/forum/
-- **Gitea oficial**: https://gitea.wildfiregames.com/0ad/0ad
+This is a volunteer-run project. There is no response SLA.
 
-Para duvidas sobre o 0 A.D. original (nao o port Android):
-use os canais oficiais acima.
+Issues with complete logs and a clear description get solved faster.
+
+If you want to help solve the problem, consider:
+
+- Investigating the code or the logs
+- Proposing a solution
+- Contributing a Pull Request
+
+---
+
+## Other channels
+
+- **Official 0 A.D. forum**: https://wildfiregames.com/forum/
+- **Official Gitea**: https://gitea.wildfiregames.com/0ad/0ad
+
+For questions about the original 0 A.D. (not the Android port),
+use the official channels above.

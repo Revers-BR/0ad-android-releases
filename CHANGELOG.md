@@ -1,101 +1,138 @@
+**English** | [Português (Brasil)](CHANGELOG.pt-BR.md)
+
 # Changelog
 
-Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
+All notable changes to this project are documented in this file.
 
-O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
-e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+and this project follows [Semantic Versioning](https://semver.org/).
+
+---
+
+## [0.28.0-android-4] — 2026-12-19
+
+### Added
+
+- **Data screen on first launch.** The app downloads the official data (~1.3 GB, with speed and time remaining) or uses an **existing game folder in place, without copying**. The official files are not modified. Leaving the app during the download cancels it.
+- **Configurable on-screen keyboard buttons**, during matches only: key, name (alias), shape (square, rectangle, circle), mode (hold or toggle), position and size. Keys follow the same path as a physical keyboard, so they work in online matches with PC players. The layout is saved in `/sdcard/0ad/appdata/config/touchkeys.json`.
+- **Two-finger camera rotation** (twist). `user.cfg` options: `touch.rotate`, `touch.rotatethreshold`, `touch.rotateinvert`.
+- **Long press with drag:** the right button stays pressed until you lift your finger, so dragging sets the formation facing.
+- **List scrolling in menus** with one finger (vertical drag): `touch.menuscroll`, `touch.menuscrollstep`.
+- **Collada (`.dae`) 3D models**, for example in mods, now open normally.
+- App interface in **English and Portuguese**, following the device language.
+- Notice that the download requires keeping the app open.
+
+### Changed
+
+- Long press (right click) went from 1 s to 0.6 s (`touch.longpresstime`), and the order is given on release.
+- The Android **Back** button is now **Esc** instead of closing the game.
+- The app screens were redesigned (two-column data screen with a rotating background of official 0 A.D. artwork).
+
+### Removed
+
+- The **`quickbar`** mod: the native keyboard buttons replace it, without changing the game or requiring the same mod from everyone in an online match.
+
+### Fixed
+
+- Edge scrolling that kept going on its own after touching near the screen edge.
+- A synthetic left button that got stuck when the second finger lifted before the first during rectangle selection.
+- Game not starting when `config/default.cfg` was missing from the data folder: the app now places it automatically.
+
+### Known limitations
+
+- **Scenario editor (Atlas) unavailable.** 0 A.D.'s editor is a computer program with no Android version. The menu button shows a notice. Maps made on a PC can be copied to the device.
+- **Third-party mods are not officially supported.** In an online match, all players must have the same mods.
+- **Local multiplayer works.** Between Android, Windows and Steam Deck using the host's IP.
+- **Online multiplayer.** Connecting to the lobby works. Creating and joining matches through the lobby has not been tested yet.
+- **Custom shaders are not supported.** Only the shaders in `public.zip` are used.
+- **Custom Vulkan drivers are still being tested.**
 
 ---
 
 ## [0.28.0-android-3] — 2026-11-14
 
-### Adicionado
+### Added
 
-- **Conexão ao lobby multiplayer online.** O lobby agora é compilado no port (gloox 1.0.28 com OpenSSL para Android ARM64).
-  - A conexão TLS usa os certificados de CA do próprio Android (`/apex/com.android.conscrypt/cacerts`), sem embutir um `cacert.pem` no APK.
+- **Connection to the online multiplayer lobby.** You can now connect to the online game lobby.
 
-### Conhecido (limitações)
+### Known limitations
 
-- **Multiplayer local funcionando.** Entre Android, Windows, Steam Deck usando IP do host.
-- **Multiplayer Online.** A conexão ao lobby funciona. Criar e entrar em partidas pelo lobby ainda não foi testado.
-- **Mods não suportados oficialmente.** Não testado; apenas o `quickbar` é mantido.
-- **Shaders customizados não suportados.** Apenas shaders do `public.zip` são usados.
-- **Drivers Vulkan customizados ainda em fase de testes.** A compatibilidade varia por GPU (Adreno 6xx/7xx/8xx) e por build do Turnip/PurpleVK.
+- **Local multiplayer works.** Between Android, Windows and Steam Deck using the host's IP.
+- **Online multiplayer.** Connecting to the lobby works. Creating and joining matches through the lobby has not been tested yet.
+- **Mods are not officially supported.** Untested; only `quickbar` was maintained.
+- **Custom shaders are not supported.** Only the shaders in `public.zip` are used.
+- **Custom Vulkan drivers are still being tested.** Compatibility varies by GPU (Adreno 6xx/7xx/8xx) and by Turnip/PurpleVK build.
 
 ---
 
 ## [0.28.0-android-2] — 2026-11-05
 
-### Adicionado
+### Added
 
-- **Suporte a drivers Vulkan customizados via `libadrenotools`.**
-  - Carregamento de drivers customizados a partir de `/sdcard/0ad/drivers/<nome>/`.
-  - Configuração via `user.cfg`: `rendererbackend.vulkan.library = "<nome>"`.
-- Suporte a `rendererbackend = "vulkan"` com driver customizado, com fallback automático para o driver Vulkan do sistema em caso de falha.
+- **Custom Vulkan driver support.**
+  - Loads custom drivers from `/sdcard/0ad/drivers/<name>/`.
+  - Configured through `user.cfg`: `rendererbackend.vulkan.library = "<name>"`.
+- Support for `rendererbackend = "vulkan"` with a custom driver, with automatic fallback to the system Vulkan driver on failure.
 
-### Conhecido (limitações)
+### Known limitations
 
-- **Multiplayer local funcionando.** Entre Android, Windows, Steam Deck usando IP do host.
-- **Multiplayer Online.** O lobby e a conexão multiplayer não foram adaptados.
-- **Mods não suportados oficialmente.** Não testado; apenas o `quickbar` é mantido.
-- **Shaders customizados não suportados.** Apenas shaders do `public.zip` são usados.
-- **Drivers Vulkan customizados ainda em fase de testes.** A compatibilidade varia por GPU (Adreno 6xx/7xx/8xx) e por build do Turnip/PurpleVK. Recomenda-se testar com diferentes versões do driver e, se necessário, usar `TU_DEBUG=sysmem` para contornar problemas de renderização.
+- **Local multiplayer works.** Between Android, Windows and Steam Deck using the host's IP.
+- **Online multiplayer.** The lobby and online connection were not adapted.
+- **Mods are not officially supported.** Untested; only `quickbar` was maintained.
+- **Custom shaders are not supported.** Only the shaders in `public.zip` are used.
+- **Custom Vulkan drivers are still being tested.** Compatibility varies by GPU (Adreno 6xx/7xx/8xx) and by Turnip/PurpleVK build. Try different driver versions and, if needed, `TU_DEBUG=sysmem` to work around rendering problems.
 
 ---
 
 ## [0.28.0-android-1] — 2026-10-15
 
-### Adicionado
+### Added
 
-- Primeira release pública do port Android ARM64 do 0 A.D. 0.28.0.
-- APK release assinado (~32 MB).
-- Mod auxiliar `quickbar` — barra de atalhos expansível para jogar sem teclado.
-- Documentação completa: `INSTALL.md`, `CONTROLS.md`, `TROUBLESHOOTING.md`, `REPORTING.md`.
+- First public release of the 0 A.D. 0.28.0 Android ARM64 port.
+- Signed release APK (~32 MB).
+- `quickbar` helper mod — an expandable shortcut bar for playing without a keyboard.
+- Complete documentation: `INSTALL.md`, `CONTROLS.md`, `TROUBLESHOOTING.md`, `REPORTING.md`.
 
-### Características
+### Features
 
-- Engine compilando e executando em Android ARM64.
-- Controles de toque: toque, pressionar e segurar, arrastar, pinçar.
-- Áudio funcional (música e efeitos sonoros via OpenAL Soft).
-- GUI renderizando corretamente.
+- Game running on Android ARM64.
+- Touch controls: tap, press and hold, drag, pinch.
+- Working audio (music and sound effects).
+- GUI rendering correctly.
 
-### Corrigido
+### Fixed
 
-- Crash `SIGSEGV` em `JS::GetPromiseState` causado por falta de `MANAGE_EXTERNAL_STORAGE` no Android 11+.
-- `INSTALL_FAILED_INVALID_APK: code is missing` resolvido com `gradlew clean` obrigatório no release.
+- Crash when opening the game on Android 11+ because of the missing storage permission.
+- APK install error (`INSTALL_FAILED_INVALID_APK`).
 
-### Otimizado
+### Optimized
 
-- Strip das bibliotecas nativas: 498 MB → 80 MB (-84%).
-- APK final: 142 MB → 32 MB (-77%).
-- R8 + shrinkResources ativos.
+- Much smaller final APK (142 MB → 32 MB).
 
-### Conhecido (limitações)
+### Known limitations
 
-- **Multiplayer local funcionando.** Entre Android, Windows, Steam deck usando ip do host.
-- **Multiplayer Online.** O lobby e a conexão multiplayer não foram adaptados.
-- **Mods não suportados oficialmente.** Não testado, Apenas o `quickbar` é mantido.
-- **Shaders customizados não suportados.** Apenas shaders do `public.zip` são usados.
-- **Sem suporte a teclado físico ou gamepad.** Não testado
+- **Local multiplayer works.** Between Android, Windows and Steam Deck using the host's IP.
+- **Online multiplayer.** The lobby and online connection were not adapted.
+- **Mods are not officially supported.** Untested; only `quickbar` was maintained.
+- **Custom shaders are not supported.** Only the shaders in `public.zip` are used.
+- **No physical keyboard or gamepad support.** Untested.
 
 ---
 
-## Formato do changelog
+## Changelog format
 
-### Tipos de mudança
+### Change types
 
-- `Adicionado` — novas funcionalidades
-- `Modificado` — mudanças em funcionalidades existentes
-- `Descontinuado` — funcionalidades que serão removidas
-- `Removido` — funcionalidades removidas
-- `Corrigido` — correções de bugs
-- `Segurança` — correções de vulnerabilidades
+- `Added` — new features
+- `Changed` — changes to existing features
+- `Deprecated` — features that will be removed
+- `Removed` — removed features
+- `Fixed` — bug fixes
+- `Security` — vulnerability fixes
 
-### Versionamento
+### Versioning
 
-Este projeto segue o padrão `MAJOR.MINOR.PATCH-variante`:
+This project uses the pattern `MAJOR.MINOR.PATCH-variant`:
 
-- **MAJOR/MINOR/PATCH** — versão do 0 A.D. base (ex: `0.28.0`)
-- **variante** — número do port (ex: `android-1`, `android-2`)
-
-Exemplo: `0.28.0-android-2` significa "segunda versão do port para Android baseada no 0 A.D. 0.28.0".
+- **MAJOR/MINOR/PATCH** — version of the base 0 A.D. (e.g. `0.28.0`)
+- **variant** — port number (e.g. `android-1`, `android-2`)

@@ -1,72 +1,73 @@
 ---
-name: Contribuicao de mod
-about: Proponha um mod auxiliar para a versao movel
+name: Mod contribution
+about: Propose a helper mod for the mobile version / Proponha um mod auxiliar
 title: '[MOD] '
 labels: mod
 assignees: ''
 ---
 
-  Use este template para propor um mod auxiliar ANTES de codificar.
-  Isso ajuda a alinhar a proposta antes de investir tempo.
+  Note: on-screen keyboard buttons are already native to the app (no mod needed).
+  Use this template to propose a helper mod BEFORE coding.
+  Atencao: botoes de teclado na tela ja sao nativos do app (nao precisam de mod).
 -->
 
-## Nome do mod
+## Mod name / Nome do mod
 
 
 
 
-## Descricao
+## Description / Descricao
 
 
 
 
-## Problema que resolve
+## Problem it solves / Problema que resolve
 
 
 
 
-## Escopo
+## Scope / Escopo
 
 
-- [ ] Adiciona atalhos para acoes frequentes
-- [ ] Melhora usabilidade em telas pequenas
-- [ ] Reduz quantidade de toques necessarios
-- [ ] Adiciona suporte a gestos customizados
-- [ ] Outro: 
+- [ ] Adds shortcuts for frequent actions / Adiciona atalhos
+- [ ] Improves usability on small screens / Melhora usabilidade em telas pequenas
+- [ ] Reduces taps needed / Reduz toques necessarios
+- [ ] Adds custom gestures / Adiciona gestos customizados
+- [ ] Other / Outro: 
 
-## Como funcionaria
-
-
+## How it would work / Como funcionaria
 
 
-## Regras do projeto
 
 
-- [ ] Compativel com 0 A.D. 0.28.0
-- [ ] **Nao** altera unidades, tecnologias, precos ou regras do jogo
-- [ ] **Nao** modifica balanceamento
-- [ ] **Nao** adiciona conteudo novo (mapas, civilizacoes, unidades)
-- [ ] Foca em usabilidade movel (touch, layout, atalhos)
-- [ ] Nao tem dependencias externas (libs, binarios)
+## Project rules / Regras do projeto
 
-## Como testar
+
+- [ ] Compatible with 0 A.D. 0.28.0 / Compativel com 0 A.D. 0.28.0
+- [ ] Does **not** change units, technologies, prices or rules / **Nao** altera regras do jogo
+- [ ] Does **not** change balance / **Nao** modifica balanceamento
+- [ ] Does **not** add new content / **Nao** adiciona conteudo novo
+- [ ] Focuses on mobile usability / Foca em usabilidade movel
+- [ ] No external dependencies / Sem dependencias externas
+
+## How to test / Como testar
 
 
 1. 
 2. 
 3. 
 
-## Screenshots ou mockups
+## Screenshots or mockups
 
 
 
 
-## Alternativas consideradas
+## Alternatives considered / Alternativas consideradas
 
 
 
 
-## Contexto adicional
+## Additional context / Contexto adicional
 
 
 

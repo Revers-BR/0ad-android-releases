@@ -1,137 +1,124 @@
-# Controles de toque
+**English** | [Português (Brasil)](CONTROLS.pt-BR.md)
 
-Guia dos controles de toque do 0 A.D. para Android.
+# Touch controls
 
-## Gestos basicos
+Guide to the touch controls of 0 A.D. for Android.
 
-| Gesto | Acao | Equivalente no PC |
+## Basic gestures
+
+| Gesture | Action | PC equivalent |
 |---|---|---|
-| 1 dedo - toque | Selecionar unidade, clicar em UI | Clique esquerdo |
-| 1 dedo - pressionar e segurar | Mover, atacar, construir | Clique direito |
-| 1 dedo - arrastar | Selecao por retangulo | Clique e arrastar |
-| 2 dedos - arrastar | Mover camera | Setas do teclado |
-| 2 dedos - pincar | Zoom in/out | Scroll do mouse |
+| 1 finger — tap | Select a unit, click the UI | Left click |
+| 1 finger — press and hold | Move, attack, build | Right click |
+| 1 finger — press, hold and drag | Sets the formation facing on release | Right click + drag |
+| 1 finger — drag | Selection rectangle | Click and drag |
+| 1 finger — vertical drag, in menus | Scroll lists (maps, lobby, options) | Mouse wheel |
+| 2 fingers — drag | Move the camera | Arrow keys |
+| 2 fingers — pinch | Zoom | Mouse wheel |
+| 2 fingers — twist | Rotate the camera | Q / E |
+| Android Back button | Esc (game menu, cancel building) | Esc |
 
-## Selecao
+## Selection
 
-### Selecionar uma unidade
-
-Toque nela.
-
-### Selecionar multiplas unidades
-
-Retangulo: arraste com 1 dedo. O retangulo aparece. Ao soltar, todas
-as unidades dentro sao selecionadas.
-
-Adicionar a selecao: (a documentar - provavelmente gesto especifico)
-
-### Selecionar por tipo
-
-(a documentar - provavelmente botoes do quickbar)
+- **One unit:** tap it.
+- **Several units:** drag with 1 finger; on release, the units inside the rectangle are selected.
+- **Add to selection:** use an on-screen **Shift** button (*hold* mode) and select with your other hand.
+- **By type or idle:** use on-screen keyboard buttons with the game's keys (for example `.` for the next idle worker, `I` for idle units only).
 
 ## Camera
 
-### Mover camera
+- **Move:** 2 fingers, drag.
+- **Zoom:** 2 fingers, pinch. The limits come from `view.zoom.min` and `view.zoom.max`.
+- **Rotation:** 2 fingers, twist as if turning a screw. It only starts after passing a small dead zone, so it does not turn by accident while pinching or dragging. If the direction feels inverted, use `touch.rotateinvert = true`.
+- **Reset rotation:** an on-screen keyboard button with the `R` key.
+- **Jump to the last attack:** a button with the `Space` key.
 
-2 dedos - arrastar: toque com 2 dedos e mova na direcao desejada.
+Screen-edge scrolling is turned off while touch is active, so the camera does not move on its own.
 
-### Zoom
+## Actions
 
-2 dedos - pincar: aproximar ou afastar os dedos.
-
-O zoom tem limites configuraveis (ver view.zoom.min e view.zoom.max
-em user.cfg).
-
-### Rotacao
-
-(a documentar - provavelmente botao ou gesto de 3 dedos)
-
-### Centralizar em unidade
-
-(a documentar)
-
-## Acoes
-
-### Mover unidade
-
-1. Selecione a unidade
-2. Pressione e segure no destino
-3. Solte
-
-### Atacar
-
-1. Selecione a unidade
-2. Pressione e segure sobre o inimigo
-
-### Construir
-
-1. Selecione o construtor
-2. Abra o menu de construcao (parte da UI)
-3. Escolha o predio
-4. Pressione e segure no local
-
-### Coletar recursos
-
-1. Selecione o civil
-2. Pressione e segure sobre o recurso (arvore, pedra, etc.)
-
-### Formacao / postura
-
-(a documentar)
+- **Move:** select and press and hold on the destination; release. Drag before releasing to choose the formation facing.
+- **Attack:** select and press and hold on the enemy.
+- **Build:** select the builder, choose the building in the HUD, press and hold at the location. Buttons with `[` and `]` rotate the building before placing it.
+- **Gather resources:** select the worker and press and hold on the resource.
 
 ## Interface (HUD)
 
-### Abrir menus
+- **Train units:** select a building and tap the unit button. To train in batches, hold an on-screen **Shift** button and tap the unit.
+- **Technologies:** select the building, open the tab and tap the technology.
+- **Menus:** drag vertically to scroll lists.
+- **Chat:** tapping the text field brings up the Android keyboard.
 
-- Menu principal: botao no canto
-- Configuracoes: botao no canto
-- Chat: botao de chat
+## On-screen keyboard buttons
 
-### Produzir unidades
+The keyboard buttons are **built into the app**, not a mod. They send keys the same way a physical keyboard does, so they work in online matches with PC players, with no mod. They appear **only during a match**, never in menus.
 
-1. Selecione um predio (ex: Centro Civico)
-2. Os botoes de producao aparecem no HUD
-3. Toque no botao da unidade desejada
+### Open the editor
 
-### Tecnologias
+During a match, tap the three-line icon on the left edge. The menu has:
 
-1. Selecione o predio (ex: Centro Civico)
-2. Aba de tecnologias
-3. Toque na tecnologia
+- **Add button**
+- **Edit layout** (move, resize, edit)
+- **Show/hide buttons**
+- **Remove all**
 
-### Grupos de controle
+### Create and edit a button
 
-(a documentar - provavelmente via quickbar)
+For each button you choose:
 
-## quickbar (mod auxiliar)
-
-O mod quickbar adiciona uma barra flutuante com atalhos para acoes
-frequentes. Instale em ../mods/quickbar/
-
-Atalhos disponiveis:
-
-| Botao | Acao |
+| Field | Options |
 |---|---|
-| (a documentar) | ... |
+| Key | Letters, numbers, F1–F12, Shift/Ctrl/Alt, arrows, Space, Enter, Esc, Tab, Delete, Home/End, PgUp/PgDn, punctuation, numeric keypad |
+| Name (alias) | Text shown on the button (for example "Idle" instead of ".") |
+| Shape | Square, rectangle or circle |
+| Mode | **Hold** (the key stays pressed while your finger is on the button) or **Toggle** (tap on, tap off) |
 
-## Configuracoes relevantes
+In edit mode, drag a button to move it, drag the yellow corner to resize it and tap it to edit. **Done** leaves edit mode.
 
-Algumas configuracoes de toque em user.cfg:
+You can press several buttons at once, and touching outside the buttons still controls the game normally. Each key stays pressed for at least 80 ms so the game does not miss a quick tap.
 
-| Config | Padrao | Descricao |
+### Usage examples
+
+| Button | Key | Mode | Purpose |
+|---|---|---|---|
+| Batch | Shift | Hold | Train units in batches; add to selection; queue orders |
+| Idle | `.` | Hold | Select the next idle worker |
+| Ctrl | Ctrl | Toggle | Attack-move; save control groups with 1–9 |
+| Groups | `1`…`9` | Hold | Select a control group |
+| Recenter | R | Hold | Reset the camera rotation |
+| Attack | F | Hold | Force attack |
+| Pause | Pause | Hold | Pause the game |
+
+### Where they are saved
+
+The layout is saved in `/sdcard/0ad/appdata/config/touchkeys.json`. You can back up the file or copy it to another device. To start over, use **Remove all** or delete the file.
+
+## Relevant settings
+
+Touch options in `/sdcard/0ad/appdata/config/user.cfg`:
+
+| Setting | Default | Description |
 |---|---|---|
-| touch.dragthreshold | 40 | Distancia minima (em pixels) para considerar um gesto como arrasto |
-| touch.onefingerpan | false | Se true, 1 dedo arrasta a camera em vez de selecionar |
-| gui.scale | 1.5 | Escala da interface (aumentar para telas pequenas) |
+| touch.dragthreshold | 40 | Minimum distance (in pixels) to count a gesture as a drag |
+| touch.onefingerpan | false | If true, 1 finger drags the camera instead of selecting |
+| touch.rotate | true | Turns on two-finger camera rotation |
+| touch.rotatethreshold | 8 | Twist dead zone, in degrees |
+| touch.rotateinvert | false | Inverts the rotation direction |
+| touch.longpresstime | 0.6 | Time (seconds) for a long press to become a right click |
+| touch.menuscroll | true | Scroll menu lists by dragging |
+| touch.menuscrollstep | 30 | Pixels of drag per scroll step |
+| gui.scale | 1.5 | Interface scale (increase for small screens) |
 
-## Limitacoes conhecidas
+> The defaults above reflect the current version. If a value differs in your `default.cfg`, the file wins.
 
-- Sem suporte a teclado fisico (atualmente)
-- Sem suporte a gamepad (planejado)
-- Sem comandos rapidos no HUD (usar o quickbar como paliativo)
-- Multiplayer online: a conexao ao lobby funciona; partidas online pelo lobby ainda nao foram testadas
+## Known limitations
+
+- No gamepad support (planned).
+- Physical keyboard: keys work, but there is no dedicated shortcut mapping.
+- Scenario editor unavailable (see TROUBLESHOOTING.md).
+- Online multiplayer: connecting to the lobby works; creating and joining matches through the lobby has not been tested yet.
 
 ## Feedback
 
-Encontrou algo confuso ou faltando? Abra uma issue em
-https://github.com/SEU_USUARIO/0ad-android-releases/issues
+Found something confusing or missing? Open an issue at
+https://github.com/YOUR_USERNAME/0ad-android-releases/issues

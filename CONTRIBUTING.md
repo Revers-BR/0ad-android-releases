@@ -1,246 +1,247 @@
-# Como contribuir
+**English** | [Português (Brasil)](CONTRIBUTING.pt-BR.md)
 
-Guia para contribuir com o projeto **0ad-android-releases**.
+# How to contribute
 
-## Escopo de contribuicao
+Guide to contributing to the **0ad-android-releases** project.
 
-Este repositorio aceita contribuicoes em **duas areas**:
+## Contribution scope
 
-| Area | Aceito | Nao aceito |
+This repository accepts contributions in **three areas**:
+
+| Area | Accepted | Not accepted |
 |---|---|---|
-| Mods auxiliares | Adicionar atalhos, melhorar usabilidade movel | Alterar unidades, tecnologias, regras do jogo |
-| Documentacao | Correcoes, melhorias, traducao | Reescrever do zero sem discussao previa |
-| Codigo do port | Correcoes de bugs, ajustes de compatibilidade | Fork do port inteiro, reescritas massivas |
+| Helper mods | Improving mobile usability through a mod (the app already has native keyboard buttons) | Changing units, technologies or game rules |
+| Documentation | Fixes, improvements, translation | Rewriting from scratch without prior discussion |
+| Port fixes | Bug fixes, compatibility adjustments | Forking the whole port, massive rewrites |
 
-**Aceitamos apenas contribuicoes relacionadas a experiencia movel.** Bugs do jogo original devem ser reportados ao projeto oficial do 0 A.D.
+**We only accept contributions related to the mobile experience.** Bugs in the original game should be reported to the official 0 A.D. project.
 
 ---
 
-## Fluxo de contribuicao
+## Contribution flow
 
-### 1. Antes de comecar
+### 1. Before you start
 
-- **Verifique** se ja existe uma issue aberta sobre o mesmo assunto
-- Para **mods novos**, abra uma issue usando o template **Contribuicao de mod** antes de codificar
-- Para **bugs**, abra uma issue usando o template **Reportar bug**
-- Para **correcoes pequenas** em documentacao, pode ir direto ao PR
+- **Check** whether an issue already exists on the same subject
+- For **new mods**, open an issue using the **Mod contribution** template before coding
+- For **bugs**, open an issue using the **Bug report** template
+- For **small documentation fixes**, you can go straight to a PR
 
-### 2. Fork e clone
+### 2. Fork and clone
 
-    # Faca um fork pelo botao no GitHub
-    # Depois clone o SEU fork:
-    git clone https://github.com/SEU_USUARIO/0ad-android-releases.git
+    # Fork using the button on GitHub
+    # Then clone YOUR fork:
+    git clone https://github.com/YOUR_USERNAME/0ad-android-releases.git
     cd 0ad-android-releases
 
-    # Adicione o repositorio original como remote "upstream":
+    # Add the original repository as the "upstream" remote:
     git remote add upstream https://github.com/Revers-BR/0ad-android-releases.git
 
-### 3. Crie uma branch
+### 3. Create a branch
 
-    git checkout -b minha-contribuicao
+    git checkout -b my-contribution
 
-Use um nome descritivo:
+Use a descriptive name:
 
-- `add-mod-batch-training` — para novo mod
-- `fix-typo-readme` — para correcao de texto
-- `docs-improve-install` — para documentacao
+- `add-mod-batch-training` — for a new mod
+- `fix-typo-readme` — for a text fix
+- `docs-improve-install` — for documentation
 
-### 4. Faca as mudancas
+### 4. Make your changes
 
-- Siga as regras da secao de contribuicao especifica
-- Teste localmente quando aplicavel
-- Mantenha os commits pequenos e focados
+- Follow the rules in the specific contribution section
+- Test locally when applicable
+- Keep commits small and focused
 
 ### 5. Commit
 
-Use **Conventional Commits** quando possivel:
+Use **Conventional Commits** when possible:
 
     git add .
-    git commit -m "feat(mods): adiciona mod batch-training"
+    git commit -m "feat(mods): add batch-training mod"
 
-Tipos de commit:
+Commit types:
 
-| Tipo | Uso |
+| Type | Use |
 |---|---|
-| feat | Nova funcionalidade (novo mod, novo doc) |
-| fix | Correcao de bug |
-| docs | Mudanca em documentacao |
-| chore | Manutencao (gitignore, etc.) |
-| style | Formatacao (sem mudanca de logica) |
-| refactor | Reestruturacao (sem mudanca de comportamento) |
+| feat | New feature (new mod, new doc) |
+| fix | Bug fix |
+| docs | Documentation change |
+| chore | Maintenance (gitignore, etc.) |
+| style | Formatting (no logic change) |
+| refactor | Restructuring (no behavior change) |
 
-### 6. Push e Pull Request
+### 6. Push and Pull Request
 
-    git push origin minha-contribuicao
+    git push origin my-contribution
 
-Depois, abra um **Pull Request** no GitHub apontando para o repositorio original.
+Then open a **Pull Request** on GitHub pointing to the original repository.
 
-**O template de PR sera carregado automaticamente.** Preencha todas as secoes.
+**The PR template loads automatically.** Fill in all sections.
 
 ---
 
-## Regras para contribuicao de mods
+## Rules for mod contributions
 
-### Estrutura obrigatoria
+### Required structure
 
-Cada mod deve ter:
+Each mod must have:
 
-    mods/NOME_DO_MOD/
-    |-- README.md              (obrigatorio)
-    |-- mod.json               (obrigatorio)
-    |-- gui/                   (se aplicavel)
+    mods/MOD_NAME/
+    |-- README.md              (required)
+    |-- mod.json               (required)
+    |-- gui/                   (if applicable)
     |   |-- session/
     |       |-- ...
-    |-- simulation/            (se aplicavel)
-    |-- art/                   (se aplicavel)
-    |-- audio/                 (se aplicavel)
+    |-- simulation/            (if applicable)
+    |-- art/                   (if applicable)
+    |-- audio/                 (if applicable)
 
-### mod.json valido
+### Valid mod.json
 
     {
-      "name": "nome-do-mod",
+      "name": "mod-name",
       "version": "1.0.0",
-      "label": "Nome Amigavel",
-      "description": "Descricao curta do que o mod faz.",
+      "label": "Friendly Name",
+      "description": "Short description of what the mod does.",
       "dependencies": ["0ad=0.28.0"]
     }
 
-Campos:
+Fields:
 
-| Campo | Obrigatorio | Descricao |
+| Field | Required | Description |
 |---|---|---|
-| name | Sim | Identificador unico, minusculas, sem espacos |
-| version | Sim | Versao semantica (1.0.0, 1.1.0, etc.) |
-| label | Sim | Nome amigavel para exibir ao usuario |
-| description | Sim | Descricao curta (1-2 frases) |
-| dependencies | Sim | Sempre contendo 0ad=0.28.0 |
+| name | Yes | Unique identifier, lowercase, no spaces |
+| version | Yes | Semantic version (1.0.0, 1.1.0, etc.) |
+| label | Yes | Friendly name shown to the user |
+| description | Yes | Short description (1-2 sentences) |
+| dependencies | Yes | Must always contain 0ad=0.28.0 |
 
-### README.md do mod
+### The mod's README.md
 
-O README deve conter:
+The README must contain:
 
-- **Nome e descricao** do mod
-- **Problema que resolve** (por que alguem usaria?)
-- **Instrucoes de instalacao** (pasta ou zip?)
-- **Como usar** (botoes, atalhos, gestos)
-- **Compatibilidade** (versao do 0 A.D., Android)
-- **Autor** e licenca
+- **Name and description** of the mod
+- **Problem it solves** (why would anyone use it?)
+- **Installation instructions** (folder or zip?)
+- **How to use it** (buttons, shortcuts, gestures)
+- **Compatibility** (0 A.D. version, Android)
+- **Author** and license
 
-### Regras do conteudo
+### Content rules
 
-**Aceitos:**
+**Accepted:**
 
-- Adicionar atalhos para acoes frequentes
-- Melhorar usabilidade em telas pequenas
-- Reduzir quantidade de toques necessarios
-- Adicionar suporte a gestos customizados
-- Ajustes de layout e tamanho de botoes
+- Adding shortcuts for frequent actions
+- Improving usability on small screens
+- Reducing the number of taps needed
+- Adding support for custom gestures
+- Layout and button size adjustments
 
-**Nao aceitos:**
+**Not accepted:**
 
-- Alterar unidades, tecnologias, precos ou regras do jogo
-- Modificar balanceamento
-- Adicionar conteudo novo (mapas, civilizacoes, unidades)
-- Mods que quebrem a compatibilidade com 0 A.D. 0.28.0
-- Mods com dependencias externas (libs, binarios, etc.)
-- Mods que imitem funcionalidades ja existentes no jogo base
+- Changing units, technologies, prices or game rules
+- Changing balance
+- Adding new content (maps, civilizations, units)
+- Mods that break compatibility with 0 A.D. 0.28.0
+- Mods with external dependencies (libraries, binaries, etc.)
+- Mods that copy features that already exist in the base game
 
-**Principio:** adaptar o jogo ao touch, nao modifica-lo.
+**Principle:** adapt the game to touch, do not modify it.
 
-### Teste obrigatorio
+### Required testing
 
-Antes de enviar:
+Before submitting:
 
-1. Copie a pasta para `/sdcard/0ad/data/mods/NOME_DO_MOD/` no device
-2. Habilite em `/sdcard/0ad/appdata/config/user.cfg`:
+1. Copy the folder to `/sdcard/0ad/data/mods/MOD_NAME/` on the device
+2. Enable it in `/sdcard/0ad/appdata/config/user.cfg`:
 
-       mod.enabledmods = "mod public NOME_DO_MOD"
+       mod.enabledmods = "mod public MOD_NAME"
 
-3. Reinicie o jogo e teste
-4. Verifique o mainlog.html:
+3. Restart the game and test
+4. Check the mainlog.html:
 
        adb pull /sdcard/0ad/appdata/logs/mainlog.html
 
-5. Procure por erros relacionados ao nome do mod
+5. Look for errors related to the mod name
 
-Se houver erros no log, corrija antes de enviar.
+If there are errors in the log, fix them before submitting.
 
 ---
 
-## Regras para contribuicao de documentacao
+## Rules for documentation contributions
 
-- Use **portugues** (idioma atual do projeto)
-- Evite **caracteres acentuados** em arquivos .md (compatibilidade com terminais)
-- Use **blocos de codigo** com indentacao de 4 espacos (nao crases aninhadas)
-- Mantenha **consistencia** com o estilo dos arquivos existentes
-- **Links relativos** para arquivos do proprio repositorio
-- **Links absolutos** para recursos externos
+- Every document must exist in **English** (`FILE.md`) and **Brazilian Portuguese** (`FILE.pt-BR.md`), with a language link at the top
+- Use **4-space indented code blocks** (not nested backticks)
+- Keep **consistency** with the style of the existing files
+- **Relative links** for files in this repository
+- **Absolute links** for external resources
 
-### Estrutura de pastas
+### Folder structure
 
-| Pasta | Conteudo |
+| Folder | Contents |
 |---|---|
-| `docs/` | Guias de instalacao, uso, troubleshooting, reporting |
-| `mods/` | Mods auxiliares (cada um em sua pasta) |
-| `logs/` | Exemplos de logs para diagnostico |
-| `.github/` | Templates de issue e PR |
+| `docs/` | Installation, usage, troubleshooting and reporting guides |
+| `mods/` | Mods guide (README); no official mods at the moment |
+| `logs/` | Example logs for diagnosis |
+| `.github/` | Issue and PR templates |
 
 ---
 
-## Regras para contribuicao de codigo
+## Rules for code contributions
 
-**No momento, apenas correcoes relacionadas ao port Android sao aceitas.**
+**At the moment, only fixes related to the Android port are accepted.**
 
-Antes de enviar, abra uma issue para discussao. Mudancas grandes sem alinhamento previo podem ser recusadas.
+Before submitting, open an issue for discussion. Large changes without prior agreement may be declined.
 
-Se aprovado:
+If approved:
 
-1. Documente a mudanca no `README.md` ou no arquivo apropriado
-2. Atualize o `CHANGELOG.md` com a mudanca
-3. Teste no device
-4. Siga o fluxo normal de PR
-
----
-
-## O que NAO fazer
-
-- **Nao commitar arquivos grandes** (APKs, `.so`, `.zip`, `.jks`)
-- **Nao modificar o `LICENSE.txt`** sem discussao previa
-- **Nao alterar versoes** de dependencias sem discussao
-- **Nao adicionar** frameworks, ferramentas de build ou CI sem discussao
-- **Nao commitar** chaves, senhas, tokens ou arquivos `keystore.properties`
-- **Nao abrir PR** com multiplas mudancas nao relacionadas (quebre em PRs menores)
+1. Document the change in `README.md` or the appropriate file (both languages)
+2. Update `CHANGELOG.md` with the change (both languages)
+3. Test on a device
+4. Follow the normal PR flow
 
 ---
 
-## Revisao de Pull Request
+## What NOT to do
 
-Os PRs sao revisados por mantenedores. O tempo de resposta varia.
-
-Para acelerar:
-
-- **Seja claro** na descricao do PR
-- **Preencha** todos os campos do template
-- **Inclua logs** quando relevante
-- **Teste** antes de enviar
-- **Responda** aos comentarios de revisao
-
-O PR pode ser:
-
-- **Aprovado e merged** — quando pronto
-- **Solicitado alteracoes** — voce faz as mudancas e atualiza
-- **Recusado** — quando fora do escopo ou problematico
+- **Do not commit large files** (APKs, `.so`, `.zip`, `.jks`)
+- **Do not change `LICENSE.txt`** without prior discussion
+- **Do not change dependency versions** without discussion
+- **Do not add** frameworks, build tools or CI without discussion
+- **Do not commit** keys, passwords, tokens or `keystore.properties` files
+- **Do not open a PR** with several unrelated changes (split it into smaller PRs)
 
 ---
 
-## Licenca
+## Pull Request review
 
-Ao contribuir, voce concorda que sua contribuicao sera distribuida sob a **GPL v2 ou posterior**, a mesma do 0 A.D.
+PRs are reviewed by maintainers. Response time varies.
+
+To speed things up:
+
+- **Be clear** in the PR description
+- **Fill in** all the template fields
+- **Include logs** when relevant
+- **Test** before submitting
+- **Reply** to review comments
+
+A PR may be:
+
+- **Approved and merged** — when ready
+- **Changes requested** — you make the changes and update it
+- **Declined** — when out of scope or problematic
 
 ---
 
-## Duvidas?
+## License
 
-- Abra uma [issue](../../issues/new/choose)
-- Consulte o [README.md](README.md)
-- Consulte os [guias em docs/](docs/)
+By contributing, you agree that your contribution will be distributed under the **GPL v2 or later**, the same as 0 A.D.
+
+---
+
+## Questions?
+
+- Open an [issue](../../issues/new/choose)
+- See the [README.md](README.md)
+- See the [guides in docs/](docs/)

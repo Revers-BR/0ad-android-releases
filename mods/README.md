@@ -1,61 +1,60 @@
-# Mods auxiliares
+**English** | [Português (Brasil)](README.pt-BR.md)
 
-Esta pasta reune mods auxiliares para a versão Android do 0 A.D. Eles **não alteram a jogabilidade central** — apenas adicionam conveniências para touch.
+# Mods
 
-## Mods disponíveis
+This folder does not distribute any mods at the moment.
 
-| Mod | Descrição | Status |
-|---|---|---|
-| [quickbar](quickbar/) | Barra de atalhos expansível para jogar sem teclado | Estável |
+## The quickbar mod was removed
 
-## Como instalar um mod
+Up to version 0.28.0-android-3, this repository shipped the `quickbar` mod, a shortcut bar for playing without a keyboard. Starting with **0.28.0-android-4**, the app has **native, configurable keyboard buttons** (see [`../docs/CONTROLS.md`](../docs/CONTROLS.md)) that do the same job without a mod. That is why `quickbar` was removed.
 
-### 1. Copiar a pasta para o device
-
-Importante: copie a **pasta** do mod, não um arquivo `.zip`.
+If you still use `quickbar`, delete the `quickbar` folder from `mods/` and remove `quickbar` from the `mod.enabledmods` line in `user.cfg`:
 
 ```
-adb push quickbar/ /sdcard/0ad/data/mods/quickbar/
+mod.enabledmods = "mod public"
 ```
 
-### 2. Verificar a estrutura
+## Why the native buttons are better
 
-A `strutura no device deve ser:
+A mod changes the game data, and **in an online match all players must have the same mods**. A PC player would have to install a mod just to play with someone on Android. The native buttons live in the app, do not change the game and work with any player.
 
-```
-/sdcard/0ad/data/mods/quickbar/
-├── mod.json
-├── gui/
-│   └── session/
-│       ├── session.xml
-│       ├── quickbar.xml
-│       └── quickbar/
-│           └── quickbar.js
-```
+## Install or create your own mod
 
-Se estiver assim, está correto:
-```
-/sdcard/0ad/data/mods/quickbar/mod.json           → OK
-/sdcard/0ad/data/mods/quickbar/gui/session/...    → OK
-```
+Third-party mods are **not officially supported** by this project, but they can be used. Collada (`.dae`) 3D models are supported since 0.28.0-android-4.
 
-Errado (não funciona):
-```
-/sdcard/0ad/data/mods/quickbar.zip                → ZIP, não carrega
-```
+### 1. Copy the folder to the device
 
-### 3. Habilitar o mod
-
-Edite `/sdcard/0ad/appdata/config/user.cfg` e adicione o mod no final da lista `mod.enabledmods`:
+Copy the mod **folder**, not a `.zip` file, into the game data's `mods/` folder. If you use the data in the default location:
 
 ```
-mod.enabledmods = "mod public quickbar"
+adb push my-mod/ /sdcard/0ad/data/mods/my-mod/
 ```
 
-Ou, se já tiver outros mods:
+If you chose **use an existing game folder**, use that folder's `mods/`.
+
+### 2. Check the structure
 
 ```
-mod.enabledmods = "mod public outro-mod quickbar"
+/sdcard/0ad/data/mods/my-mod/mod.json   → OK
+/sdcard/0ad/data/mods/my-mod.zip        → ZIP, will not load
 ```
 
-### 4. Reiniciar o
+### 3. Enable the mod
+
+Edit `/sdcard/0ad/appdata/config/user.cfg` and add the mod at the end of the `mod.enabledmods` list:
+
+```
+mod.enabledmods = "mod public my-mod"
+```
+
+### 4. Restart the game
+
+Fully close the app and open it again.
+
+## Online matches
+
+Players in an online match must have **the same mods, in the same version**. Use mods only in local matches, or agree on the mod with all participants. If unsure, leave mods disabled.
+
+## Your own maps
+
+Maps do not need a mod. See `docs/CONTROLS.md` and `README.md` to find where to put the files of a map created on a PC.
