@@ -14,7 +14,7 @@ APKs are available in the [**Releases**](../../releases) tab of this repository.
 
 | Version | Date | Size | What's new |
 |---|---|---|---|
-| 0.28.0-android-5 | 2026-12-21 | ~33 MB | Fixes: mod download, Vulkan graphics and app resume |
+| 0.28.0-android-5 | 2026-12-21 | ~35 MB | Fixes: mod download, Vulkan graphics and app resume |
 | 0.28.0-android-4 | 2026-12-19 | ~33 MB | In-app data download, configurable keyboard buttons, two-finger rotation, `.dae` models |
 | 0.28.0-android-3 | 2026-11-14 | ~32 MB | Connection to the online multiplayer lobby |
 | 0.28.0-android-2 | 2026-11-05 | ~32 MB | Custom Vulkan driver support |
