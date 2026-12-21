@@ -37,6 +37,10 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Rolagem de borda que continuava sozinha depois de tocar perto da borda da tela.
 - Botão esquerdo sintético que ficava preso quando o segundo dedo subia antes do primeiro durante a seleção em retângulo.
 - Jogo que não abria quando o `config/default.cfg` não estava na pasta de dados: o app agora o coloca sozinho.
+- **Baixar mods** (mod.io) falhava com erro de certificado SSL. Agora usa os certificados do sistema Android.
+- **Gráfico Vulkan com o driver do sistema:** o terreno aparecia corrompido (ruído cinza, listras, manchas pretas). Agora renderiza corretamente.
+- **Vulkan:** o jogo fechava ao sair do app e voltar. Agora se recupera e continua.
+- A lista de teclas no editor de botões na tela quase não rolava.
 
 ### Conhecido (limitações)
 
