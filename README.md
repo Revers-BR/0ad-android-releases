@@ -87,7 +87,7 @@ Tap the **0 A.D.** icon on the home screen.
 
 ### On-screen keyboard buttons
 
-During a match, a three-line icon on the left edge opens the button editor. You choose a keyboard key, give it a **name** (for example "Move up" instead of "W"), set the **shape** (square, rectangle or circle) and the **mode**:
+During a match, a three-line icon on the left edge opens **Settings**; **Touch buttons…** there opens the button editor. You choose a keyboard key, give it a **name** (for example "Move up" instead of "W"), set the **shape** (square, rectangle or circle) and the **mode**:
 
 - **Hold** — the key stays pressed while your finger is on the button.
 - **Toggle** — one tap turns it on, another turns it off.
@@ -104,24 +104,20 @@ Buttons can be moved and resized, and they only appear during a match, never in 
 
 ---
 
-## 🖥️ Custom Vulkan drivers (Turnip/PurpleVK)
+## 🖥️ Graphics: OpenGL ES, Vulkan and custom drivers
 
-Since version **0.28.0-android-2**, the port can load custom Vulkan drivers such as **Turnip** or **PurpleVK** on Adreno GPUs, which may improve performance or compatibility with 0 A.D.'s Vulkan backend.
+On first launch the app shows a **Graphics** dialog before starting the game. You can:
 
-**How to use:**
+- **Check Vulkan compatibility.** The app tests your device and tells you the GPU, the Vulkan version and any limitation. For example, some Adreno drivers do not support compressed textures, so the game uses much more memory and may be closed by Android on devices with little RAM.
+- **Use OpenGL ES (recommended).** Works on every device.
+- **Use Vulkan.** If your device is compatible the app just tells you and goes on. Some devices may run better with it.
+- **Use a custom Vulkan driver** (Adreno GPUs, Android 10 or later), such as **Turnip**. Select the driver file, either the `.so` library or the `.zip` package. The app checks that it is a valid arm64 Vulkan driver and sets everything up automatically. Nothing to edit by hand.
 
-1. Create the folder `/sdcard/0ad/drivers/<driver-name>/` and put the driver's `.so` file inside (e.g. `libvulkan_freedreno.so`).
-2. In the game's `user.cfg` (at `/sdcard/0ad/appdata/config/user.cfg`), add:
+If the game closes unexpectedly while using Vulkan, the app switches back to OpenGL ES the next time and tells you; the driver stays saved.
 
-        rendererbackend = "vulkan"
-        rendererbackend.vulkan.library = "<driver-name>"
+To change it later: during a match, tap the three-line icon on the left edge, then **Settings → Graphics…**. The game closes and the dialog appears the next time you open it.
 
-3. Open the game. If the custom driver fails, the game automatically falls back to the system Vulkan driver.
-
-**Notes:**
-
-- Support is still being tested. Compatibility varies by GPU (Adreno 6xx/7xx/8xx) and by Turnip/PurpleVK build.
-- If you see rendering problems, try `TU_DEBUG=sysmem`.
+Support for custom drivers is still being tested. Compatibility varies by GPU and by driver build; if a driver makes the game close, try another build.
 
 ---
 

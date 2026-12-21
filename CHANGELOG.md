@@ -9,6 +9,21 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Graphics dialog** before starting the game: checks Vulkan compatibility, explains limitations, and lets you choose OpenGL ES or Vulkan.
+- **Custom Vulkan driver, fully automatic:** select the driver as a `.so` library or a `.zip` package. The app validates it and enables it; no manual `user.cfg` editing and no driver folder to create.
+- **Settings menu** in the left-edge icon, with **Graphics…** and **Touch buttons…**.
+
+### Changed
+
+- If the game closes unexpectedly while using Vulkan, the app switches back to OpenGL ES the next time and tells you.
+- When the graphics driver stops responding, the game now closes with a clear message in the log instead of a crash.
+
+---
+
 ## [0.28.0-android-5] — 2026-12-21
 
 ### Fixed

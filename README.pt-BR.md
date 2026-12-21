@@ -87,7 +87,7 @@ Toque no ícone **0 A.D.** na tela inicial.
 
 ### Botões de teclado na tela
 
-Durante uma partida, um ícone de três linhas na borda esquerda abre o editor de botões. Você escolhe uma tecla do teclado, dá um **nome** a ela (por exemplo, "Mover para cima" em vez de "W"), define o **formato** (quadrado, retângulo ou círculo) e o **modo**:
+Durante uma partida, um ícone de três linhas na borda esquerda abre os **Ajustes**; **Botões de toque…** abre o editor de botões. Você escolhe uma tecla do teclado, dá um **nome** a ela (por exemplo, "Mover para cima" em vez de "W"), define o **formato** (quadrado, retângulo ou círculo) e o **modo**:
 
 - **Segurar** — a tecla fica pressionada enquanto o dedo está no botão.
 - **Alternar** — um toque liga, outro desliga.
@@ -104,24 +104,20 @@ Os botões podem ser movidos e redimensionados, e só aparecem durante a partida
 
 ---
 
-## 🖥️ Drivers Vulkan customizados (Turnip/PurpleVK)
+## 🖥️ Gráficos: OpenGL ES, Vulkan e drivers customizados
 
-A partir da versão **0.28.0-android-2**, o port suporta o carregamento de drivers Vulkan customizados via [`libadrenotools`](https://github.com/bylaws/libadrenotools). Isso permite usar drivers como **Turnip** ou **PurpleVK** em GPUs Adreno, o que pode melhorar o desempenho ou a compatibilidade com o backend Vulkan do 0 A.D.
+Na primeira abertura o app mostra o diálogo **Gráficos** antes de iniciar o jogo. Você pode:
 
-**Como usar:**
+- **Verificar a compatibilidade com Vulkan.** O app testa o seu aparelho e informa a GPU, a versão do Vulkan e qualquer limitação. Por exemplo, alguns drivers Adreno não suportam texturas comprimidas, então o jogo usa muito mais memória e o Android pode fechá-lo em aparelhos com pouca RAM.
+- **Usar OpenGL ES (recomendado).** Funciona em todos os aparelhos.
+- **Usar Vulkan.** Se o aparelho for compatível, o app só avisa e segue em frente. Alguns aparelhos podem render melhor com ele.
+- **Usar um driver Vulkan customizado** (GPUs Adreno, Android 10 ou mais), como o **Turnip**. Selecione o arquivo do driver, seja a biblioteca `.so` ou o pacote `.zip`. O app confere se é um driver Vulkan arm64 válido e configura tudo automaticamente. Nada para editar à mão.
 
-1. Crie a pasta `/sdcard/0ad/drivers/<nome-do-driver>/` e coloque o arquivo `.so` do driver dentro (ex.: `libvulkan_freedreno.so`).
-2. No `user.cfg` do jogo (em `/sdcard/0ad/appdata/config/user.cfg`), adicione:
+Se o jogo fechar inesperadamente usando Vulkan, o app volta para o OpenGL ES na próxima vez e avisa; o driver continua salvo.
 
-        rendererbackend = "vulkan"
-        rendererbackend.vulkan.library = "<nome-do-driver>"
+Para mudar depois: durante a partida, toque no ícone de três linhas na borda esquerda e depois em **Ajustes → Gráficos…**. O jogo fecha e o diálogo aparece na próxima abertura.
 
-3. Abra o jogo. Se o driver customizado falhar, o jogo volta automaticamente ao driver Vulkan do sistema.
-
-**Observações:**
-
-- O suporte ainda está em fase de testes. A compatibilidade varia por GPU (Adreno 6xx/7xx/8xx) e por build do Turnip/PurpleVK.
-- Se houver problemas de renderização, tente `TU_DEBUG=sysmem`.
+O suporte a drivers customizados ainda está em fase de testes. A compatibilidade varia por GPU e por build do driver; se um driver fizer o jogo fechar, tente outro build.
 
 ---
 

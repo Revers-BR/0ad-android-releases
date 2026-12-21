@@ -9,6 +9,21 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [Não lançado]
+
+### Adicionado
+
+- **Diálogo de gráficos** antes de iniciar o jogo: verifica a compatibilidade com Vulkan, explica as limitações e permite escolher OpenGL ES ou Vulkan.
+- **Driver Vulkan customizado totalmente automático:** selecione o driver como biblioteca `.so` ou pacote `.zip`. O app valida e habilita; sem editar o `user.cfg` à mão e sem criar pasta de drivers.
+- **Menu Ajustes** no ícone da borda esquerda, com **Gráficos…** e **Botões de toque…**.
+
+### Alterado
+
+- Se o jogo fechar inesperadamente usando Vulkan, o app volta para o OpenGL ES na próxima vez e avisa.
+- Quando o driver gráfico para de responder, o jogo agora fecha com uma mensagem clara no log, em vez de uma queda.
+
+---
+
 ## [0.28.0-android-5] — 2026-12-21
 
 ### Corrigido

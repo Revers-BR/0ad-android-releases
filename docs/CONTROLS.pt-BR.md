@@ -55,7 +55,7 @@ Os botões de teclado são **nativos do app**, não um mod. Eles enviam as tecla
 
 ### Abrir o editor
 
-Durante uma partida, toque no ícone de três linhas na borda esquerda. O menu tem:
+Durante uma partida, toque no ícone de três linhas na borda esquerda. Ele abre os **Ajustes**, com **Gráficos…** (veja o README) e **Botões de toque…**. O menu de botões de toque tem:
 
 - **Adicionar botão**
 - **Editar layout** (mover, redimensionar, editar)
