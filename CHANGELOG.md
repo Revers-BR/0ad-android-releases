@@ -37,6 +37,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Edge scrolling that kept going on its own after touching near the screen edge.
 - A synthetic left button that got stuck when the second finger lifted before the first during rectangle selection.
 - Game not starting when `config/default.cfg` was missing from the data folder: the app now places it automatically.
+- **Download mods** (mod.io) failed with an SSL certificate error. It now uses the Android system certificates.
+- **Vulkan graphics with the system driver:** the terrain appeared corrupted (gray noise, stripes, black patches). It now renders correctly.
+- **Vulkan:** the game closed when you left the app and came back. It now recovers and keeps running.
+- The key list in the on-screen button editor could barely be scrolled.
 
 ### Known limitations
 
