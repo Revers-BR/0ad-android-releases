@@ -14,6 +14,7 @@ APKs are available in the [**Releases**](../../releases) tab of this repository.
 
 | Version | Date | Size | What's new |
 |---|---|---|---|
+| 0.28.0-android-7 | 2026-12-22 | ~35 MB | Launcher with Data and Graphics tabs, Start button, performance monitor, two-step building placement |
 | 0.28.0-android-6 | 2026-12-21 | ~35 MB | Graphics dialog, automatic custom Vulkan driver, Settings menu |
 | 0.28.0-android-5 | 2026-12-21 | ~35 MB | Fixes: mod download, Vulkan graphics and app resume |
 | 0.28.0-android-4 | 2026-12-19 | ~33 MB | In-app data download, configurable keyboard buttons, two-finger rotation, `.dae` models |
@@ -106,8 +107,6 @@ Buttons can be moved and resized, and they only appear during a match, never in 
 ---
 
 ## 🖥️ Graphics: OpenGL ES, Vulkan and custom drivers
-
-*(Available from version 0.28.0-android-7.)*
 
 When you open the app it shows a **launcher** with two tabs and a **Start game** button.
 

@@ -44,8 +44,6 @@ O deslocamento por borda da tela fica desligado quando o toque está ativo, para
 
 ## Colocar construções
 
-*(Disponível a partir da versão 0.28.0-android-7.)*
-
 Um toque não coloca mais a construção na hora. Depois de escolher o prédio no HUD:
 
 1. **Toque no chão** para pôr o contorno da construção (o fantasma) ali. Nada é construído ainda.

@@ -9,7 +9,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
-## [Não lançado]
+## [0.28.0-android-7] — 2026-12-22
 
 ### Adicionado
 

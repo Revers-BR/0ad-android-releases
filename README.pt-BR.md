@@ -14,6 +14,7 @@ Os APKs estão disponíveis na aba [**Releases**](../../releases) deste reposit�
 
 | Versão | Data | Tamanho | Novidades |
 |---|---|---|---|
+| 0.28.0-android-7 | 2026-12-22 | ~35 MB | Gerenciador com abas Dados e Gráficos, botão Iniciar, monitor de desempenho, colocação de construções em dois passos |
 | 0.28.0-android-6 | 2026-12-21 | ~35 MB | Diálogo de gráficos, driver Vulkan customizado automático, menu Ajustes |
 | 0.28.0-android-5 | 2026-12-21 | ~35 MB | Correções: download de mods, gráfico Vulkan e volta do segundo plano |
 | 0.28.0-android-4 | 2026-12-19 | ~33 MB | Download dos dados pelo app, botões de teclado configuráveis, rotação com dois dedos, modelos `.dae` |
@@ -106,8 +107,6 @@ Os botões podem ser movidos e redimensionados, e só aparecem durante a partida
 ---
 
 ## 🖥️ Gráficos: OpenGL ES, Vulkan e drivers customizados
-
-*(Disponível a partir da versão 0.28.0-android-7.)*
 
 Ao abrir o app aparece um **gerenciador** com duas abas e o botão **Iniciar jogo**.
 

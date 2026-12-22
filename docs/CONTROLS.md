@@ -44,8 +44,6 @@ Screen-edge scrolling is turned off while touch is active, so the camera does no
 
 ## Placing buildings
 
-*(Available from version 0.28.0-android-7.)*
-
 A tap no longer places a building at once. After choosing a building in the HUD:
 
 1. **Tap the ground** to put the building's outline (the ghost) there. Nothing is built yet.
