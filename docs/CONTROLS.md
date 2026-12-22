@@ -55,7 +55,7 @@ The keyboard buttons are **built into the app**, not a mod. They send keys the s
 
 ### Open the editor
 
-During a match, tap the three-line icon on the left edge. It opens **Settings**, with **Graphics…** (see the README) and **Touch buttons…**. The touch buttons menu has:
+During a match, tap the three-line icon on the left edge. It opens **Settings**, with **Graphics…** (the performance monitor, see the README) and **Touch buttons…**. The touch buttons menu has:
 
 - **Add button**
 - **Edit layout** (move, resize, edit)

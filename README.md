@@ -107,18 +107,47 @@ Buttons can be moved and resized, and they only appear during a match, never in 
 
 ## 🖥️ Graphics: OpenGL ES, Vulkan and custom drivers
 
-On first launch the app shows a **Graphics** dialog before starting the game. You can:
+*(Available from version 0.28.0-android-7.)*
 
-- **Check Vulkan compatibility.** The app tests your device and tells you the GPU, the Vulkan version and any limitation. For example, some Adreno drivers do not support compressed textures, so the game uses much more memory and may be closed by Android on devices with little RAM.
-- **Use OpenGL ES (recommended).** Works on every device.
-- **Use Vulkan.** If your device is compatible the app just tells you and goes on. Some devices may run better with it.
-- **Use a custom Vulkan driver** (Adreno GPUs, Android 10 or later), such as **Turnip**. Select the driver file, either the `.so` library or the `.zip` package. The app checks that it is a valid arm64 Vulkan driver and sets everything up automatically. Nothing to edit by hand.
+When you open the app it shows a **launcher** with two tabs and a **Start game** button.
 
-If the game closes unexpectedly while using Vulkan, the app switches back to OpenGL ES the next time and tells you; the driver stays saved.
+### Start game button
 
-To change it later: during a match, tap the three-line icon on the left edge, then **Settings → Graphics…**. The game closes and the dialog appears the next time you open it.
+- **Start game** starts the match. It is only enabled when the game data is installed.
+- When the data is already installed, the button counts down **10 seconds** and starts by itself. **Touch the screen, switch tabs or leave the app** and the countdown is cancelled; then start it yourself when you are ready.
+- After a data download or import the game does **not** start by itself, so you can check the graphics first.
+
+### Data tab
+
+Shows whether the game data is installed (and its version). If it is, the download button is hidden and the folder button reads **Use another folder**. If it is not, it offers the download or picking an existing folder (see *Game data* above).
+
+### Graphics tab
+
+The first time you open it, the app checks your device and shows **Current:** with what is in use. Options:
+
+- **OpenGL ES (recommended).** Works on every device.
+- **Vulkan (system driver).** The app tells you the GPU, the Vulkan version and any limitation. For example, some Adreno drivers do not support compressed textures; the game works around it, but uses more memory and Android may close it on devices with little RAM.
+- **Vulkan with a custom driver** (Adreno GPUs, Android 10 or later), such as **Turnip**. Use **Change driver** to select the file, either the `.so` library or the `.zip` package. The app checks that it is a valid arm64 Vulkan driver and sets everything up automatically; nothing to edit by hand. The saved driver's name is shown, and **Remove** deletes it. Only one driver is kept at a time.
+- **Check again** repeats the compatibility test.
+
+The selected option is highlighted with a green ✓. After you pick a driver the app warns you: if the game fails with it, the app goes back to OpenGL ES the next time you open it (the driver stays saved).
 
 Support for custom drivers is still being tested. Compatibility varies by GPU and by driver build; if a driver makes the game close, try another build.
+
+To change the graphics later, close the game and open the app again: the launcher appears with the Graphics tab.
+
+### Performance monitor
+
+During a match, tap the three-line icon on the left edge, then **Settings → Graphics…**. There you can turn on an **on-screen monitor**, similar to the Steam Deck's, and choose:
+
+- **What to show:** graphics API in use, game RAM, system RAM, CPU, GPU, temperatures (battery, CPU, GPU) and thermal status. Tap a row to show or hide it; the current values are shown live.
+- **Opacity:** 25%, 50%, 75% or 100%.
+- **Position:** any of the six spots (corners and top/bottom center).
+- **Size:** small, medium or large.
+
+The monitor does not intercept touches, so you can keep playing under it. It is off by default.
+
+Notes: the CPU value is the game's use measured in cores, so it can go above 100% (for example 120% means a bit more than one core busy). Not every device lets apps read every value; if the system does not provide one, it is shown as unavailable.
 
 ---
 

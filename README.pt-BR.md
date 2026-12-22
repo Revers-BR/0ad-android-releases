@@ -107,18 +107,47 @@ Os botões podem ser movidos e redimensionados, e só aparecem durante a partida
 
 ## 🖥️ Gráficos: OpenGL ES, Vulkan e drivers customizados
 
-Na primeira abertura o app mostra o diálogo **Gráficos** antes de iniciar o jogo. Você pode:
+*(Disponível a partir da versão 0.28.0-android-7.)*
 
-- **Verificar a compatibilidade com Vulkan.** O app testa o seu aparelho e informa a GPU, a versão do Vulkan e qualquer limitação. Por exemplo, alguns drivers Adreno não suportam texturas comprimidas, então o jogo usa muito mais memória e o Android pode fechá-lo em aparelhos com pouca RAM.
-- **Usar OpenGL ES (recomendado).** Funciona em todos os aparelhos.
-- **Usar Vulkan.** Se o aparelho for compatível, o app só avisa e segue em frente. Alguns aparelhos podem render melhor com ele.
-- **Usar um driver Vulkan customizado** (GPUs Adreno, Android 10 ou mais), como o **Turnip**. Selecione o arquivo do driver, seja a biblioteca `.so` ou o pacote `.zip`. O app confere se é um driver Vulkan arm64 válido e configura tudo automaticamente. Nada para editar à mão.
+Ao abrir o app aparece um **gerenciador** com duas abas e o botão **Iniciar jogo**.
 
-Se o jogo fechar inesperadamente usando Vulkan, o app volta para o OpenGL ES na próxima vez e avisa; o driver continua salvo.
+### Botão Iniciar jogo
 
-Para mudar depois: durante a partida, toque no ícone de três linhas na borda esquerda e depois em **Ajustes → Gráficos…**. O jogo fecha e o diálogo aparece na próxima abertura.
+- **Iniciar jogo** começa a partida. Só fica habilitado quando os dados do jogo estão instalados.
+- Com os dados já instalados, o botão faz uma contagem de **10 segundos** e inicia sozinho. **Toque na tela, troque de aba ou saia do app** e a contagem é cancelada; depois inicie quando quiser.
+- Depois de baixar ou importar os dados o jogo **não** inicia sozinho, para você conferir os gráficos antes.
+
+### Aba Dados
+
+Mostra se os dados do jogo estão instalados (e a versão). Se estiverem, o botão de download some e o botão de pasta passa a dizer **Usar outra pasta**. Se não estiverem, oferece baixar ou escolher uma pasta existente (veja *Dados do jogo* acima).
+
+### Aba Gráficos
+
+Na primeira vez que você abre, o app testa o aparelho e mostra **Atual:** com o que está em uso. Opções:
+
+- **OpenGL ES (recomendado).** Funciona em todos os aparelhos.
+- **Vulkan (driver do sistema).** O app informa a GPU, a versão do Vulkan e qualquer limitação. Por exemplo, alguns drivers Adreno não suportam texturas comprimidas; o jogo contorna isso, mas usa mais memória e o Android pode fechá-lo em aparelhos com pouca RAM.
+- **Vulkan com driver customizado** (GPUs Adreno, Android 10 ou mais), como o **Turnip**. Use **Trocar driver** para selecionar o arquivo, seja a biblioteca `.so` ou o pacote `.zip`. O app confere se é um driver Vulkan arm64 válido e configura tudo automaticamente; nada para editar à mão. O nome do driver salvo aparece na tela, e **Remover** apaga o driver. Só um driver é guardado por vez.
+- **Verificar de novo** repete o teste de compatibilidade.
+
+A opção escolhida fica destacada com um ✓ verde. Depois de escolher um driver o app avisa: se o jogo falhar com ele, o app volta para o OpenGL ES na próxima abertura (o driver continua salvo).
 
 O suporte a drivers customizados ainda está em fase de testes. A compatibilidade varia por GPU e por build do driver; se um driver fizer o jogo fechar, tente outro build.
+
+Para mudar os gráficos depois, feche o jogo e abra o app de novo: o gerenciador aparece com a aba Gráficos.
+
+### Monitor de desempenho
+
+Durante a partida, toque no ícone de três linhas na borda esquerda e depois em **Ajustes → Gráficos…**. Lá você pode ligar um **monitor na tela**, parecido com o do Steam Deck, e escolher:
+
+- **O que mostrar:** API gráfica em uso, RAM do jogo, RAM do sistema, CPU, GPU, temperaturas (bateria, CPU, GPU) e estado térmico. Toque numa linha para mostrar ou ocultar; os valores atuais aparecem ao vivo.
+- **Opacidade:** 25%, 50%, 75% ou 100%.
+- **Posição:** qualquer um dos seis pontos (cantos e centro, em cima e embaixo).
+- **Tamanho:** pequeno, médio ou grande.
+
+O monitor não intercepta toques, então você continua jogando por baixo dele. Vem desligado por padrão.
+
+Observações: o valor da CPU é o uso do jogo medido em núcleos, então pode passar de 100% (por exemplo, 120% é um pouco mais de um núcleo ocupado). Nem todo aparelho deixa os apps lerem todos os valores; se o sistema não informar um deles, aparece como indisponível.
 
 ---
 

@@ -9,6 +9,21 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Launcher with two tabs:** **Data** (installed status and version, download or folder) and **Graphics** (OpenGL ES, Vulkan with the system driver, or a custom driver).
+- **Start game button.** With the data installed it starts by itself after a **10-second** countdown; touching the screen, switching tabs or leaving the app cancels it. After a data download or import the game no longer starts by itself.
+- **Performance monitor** during a match (**Settings → Graphics…**): graphics API, game and system RAM, CPU, GPU, temperatures and thermal status. You choose what to show, its opacity, position and size. Off by default.
+- The Graphics tab shows the saved custom driver's name, and a notice explains that the app returns to OpenGL ES if the game fails with it.
+
+### Changed
+
+- **Settings → Graphics…** in the match now opens the performance monitor. To change API or driver, close the game and use the launcher's Graphics tab.
+
+---
+
 ## [0.28.0-android-6] — 2026-12-21
 
 ### Added
