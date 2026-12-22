@@ -18,6 +18,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - **Performance monitor** during a match (**Settings → Graphics…**): graphics API, game and system RAM, CPU, GPU, temperatures and thermal status. You choose what to show, its opacity, position and size. Off by default.
 - The Graphics tab shows the saved custom driver's name, and a notice explains that the app returns to OpenGL ES if the game fails with it.
 
+- **Placing buildings in two steps:** tap to put the ghost, drag it to move (grab it anywhere on its body), turn it with a second finger dragging up or down, and tap a free spot to place it where the ghost is. A tap no longer builds at once.
+
 ### Changed
 
 - **Settings → Graphics…** in the match now opens the performance monitor. To change API or driver, close the game and use the launcher's Graphics tab.

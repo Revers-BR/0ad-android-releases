@@ -39,8 +39,21 @@ Screen-edge scrolling is turned off while touch is active, so the camera does no
 
 - **Move:** select and press and hold on the destination; release. Drag before releasing to choose the formation facing.
 - **Attack:** select and press and hold on the enemy.
-- **Build:** select the builder, choose the building in the HUD, press and hold at the location. Buttons with `[` and `]` rotate the building before placing it.
+- **Build:** select the builder, choose the building in the HUD and place it in two steps (see *Placing buildings*).
 - **Gather resources:** select the worker and press and hold on the resource.
+
+## Placing buildings
+
+*(Available from version 0.28.0-android-7.)*
+
+A tap no longer places a building at once. After choosing a building in the HUD:
+
+1. **Tap the ground** to put the building's outline (the ghost) there. Nothing is built yet.
+2. **Drag the ghost** with one finger to move it. You can grab it anywhere on its body, including the roof. Letting go does not place it.
+3. **Turn it:** keep one finger on the ghost and drag a second finger **up** (clockwise) or **down** (anticlockwise) anywhere on the screen. Each step turns it 15°.
+4. **Confirm:** tap a free spot away from the ghost. The building is placed **where the ghost is**, not where you tapped.
+
+Taps on buttons and panels work as usual, so you can still pick another building or cancel (press and hold, or the Android Back button). Advanced settings in `user.cfg`: `touch.ghostgrabradius` (grab area to the sides and below, default 160 px), `touch.ghostgrabup` (above, default 380 px) and `touch.ghostrotatestep` (pixels per 15° step, default 40).
 
 ## Interface (HUD)
 

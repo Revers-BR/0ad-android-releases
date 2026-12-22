@@ -18,6 +18,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - **Monitor de desempenho** durante a partida (**Ajustes → Gráficos…**): API gráfica, RAM do jogo e do sistema, CPU, GPU, temperaturas e estado térmico. Você escolhe o que mostrar, a opacidade, a posição e o tamanho. Vem desligado.
 - A aba Gráficos mostra o nome do driver customizado salvo, e um aviso explica que o app volta para o OpenGL ES se o jogo falhar com ele.
 
+- **Colocar construções em dois passos:** toque para pôr o fantasma, arraste para mover (pegue em qualquer parte do corpo dele), gire com um segundo dedo arrastando para cima ou para baixo e toque num ponto livre para colocar onde o fantasma está. Um toque não constrói mais na hora.
+
 ### Alterado
 
 - **Ajustes → Gráficos…** na partida agora abre o monitor de desempenho. Para mudar a API ou o driver, feche o jogo e use a aba Gráficos do gerenciador.

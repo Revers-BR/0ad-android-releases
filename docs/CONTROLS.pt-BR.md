@@ -39,8 +39,21 @@ O deslocamento por borda da tela fica desligado quando o toque está ativo, para
 
 - **Mover:** selecione e pressione e segure no destino; solte. Arraste antes de soltar para escolher a direção da formação.
 - **Atacar:** selecione e pressione e segure sobre o inimigo.
-- **Construir:** selecione o construtor, escolha o prédio no HUD, pressione e segure no local. Botões com `[` e `]` giram o prédio antes de colocar.
+- **Construir:** selecione o construtor, escolha o prédio no HUD e coloque em dois passos (veja *Colocar construções*).
 - **Coletar recursos:** selecione o civil e pressione e segure sobre o recurso.
+
+## Colocar construções
+
+*(Disponível a partir da versão 0.28.0-android-7.)*
+
+Um toque não coloca mais a construção na hora. Depois de escolher o prédio no HUD:
+
+1. **Toque no chão** para pôr o contorno da construção (o fantasma) ali. Nada é construído ainda.
+2. **Arraste o fantasma** com um dedo para movê-lo. Dá para pegar em qualquer parte do corpo dele, inclusive o telhado. Soltar não coloca.
+3. **Gire:** mantenha um dedo sobre o fantasma e arraste um segundo dedo **para cima** (horário) ou **para baixo** (anti-horário) em qualquer lugar da tela. Cada passo gira 15°.
+4. **Confirme:** toque num ponto livre, longe do fantasma. A construção é colocada **onde o fantasma está**, não onde você tocou.
+
+Toques em botões e painéis funcionam como sempre, então você ainda pode escolher outro prédio ou cancelar (pressionar e segurar, ou o botão Voltar do Android). Ajustes avançados no `user.cfg`: `touch.ghostgrabradius` (área de pegar nos lados e embaixo, padrão 160 px), `touch.ghostgrabup` (em cima, padrão 380 px) e `touch.ghostrotatestep` (pixels por passo de 15°, padrão 40).
 
 ## Interface (HUD)
 
